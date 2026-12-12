@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: tuso-rng-galaxeral
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /version.json
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: TUSO_DB_KEY
+        sync: false
